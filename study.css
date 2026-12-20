@@ -76,3 +76,12 @@ time{font-size:13px;color:#697888}
 .school small{font-family:inherit;letter-spacing:0}
 .school p{font-size:14px}
 a.u0 svg{width:47%}
+.cheer{text-align:center;position:relative}
+.cheer h2{margin:8px 0 4px}
+.cheer p{margin:8px 0 22px}
+.buddy{width:150px;display:block;margin:6px auto 10px;animation:hop .9s ease-in-out 3}
+.confetti{position:absolute;inset:-20px 0 auto;height:320px;pointer-events:none;overflow:hidden}
+.confetti i{position:absolute;top:0;left:var(--x);width:8px;height:14px;border-radius:2px;background:var(--c);opacity:0;animation:fall 2.6s var(--d) ease-in forwards}
+@keyframes hop{50%{transform:translateY(-12px)}}
+@keyframes fall{0%{opacity:1;transform:translateY(-20px) rotate(0)}100%{opacity:0;transform:translateY(300px) rotate(540deg)}}
+@media(prefers-reduced-motion:reduce){.buddy,.confetti i{animation:none}}

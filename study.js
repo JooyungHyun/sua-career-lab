@@ -44,7 +44,27 @@ function planner(home){
  ${home?'':`<form><input type="date" aria-label="학습일" required value="${day()}"><input aria-label="할 일" maxlength="140" required placeholder="예) 수학 오답 3문제 다시 풀기"><button class="btn">＋ 추가</button></form>`}
  ${list.map(t=>`<div class="task"><label><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${t.i})"><span>${clean(t.text)}</span></label><time>${t.date}</time>${home?'':'<button aria-label="삭제" onclick="removeTask('+t.i+')">×</button>'}</div>`).join('')||'<p>아직 계획이 없어요. 작은 목표 하나부터 시작해 보세요.</p>'}</div>`
 }
-function toggleTask(i){save({...state,tasks:state.tasks.map((t,j)=>j===i?{...t,done:!t.done}:t)})}
+const buddy=`<svg class="buddy" viewBox="0 0 160 170" aria-hidden="true">
+ <g fill="#c8915f"><ellipse cx="36" cy="100" rx="10" ry="24" transform="rotate(-35 36 100)"/><ellipse cx="124" cy="100" rx="10" ry="24" transform="rotate(35 124 100)"/>
+ <ellipse cx="80" cy="135" rx="40" ry="32"/><circle cx="45" cy="58" r="13"/><circle cx="115" cy="58" r="13"/></g>
+ <ellipse cx="80" cy="140" rx="24" ry="20" fill="#f1dcc0"/><circle cx="80" cy="77" r="38" fill="#c8915f"/>
+ <ellipse cx="80" cy="92" rx="16" ry="12" fill="#f1dcc0"/><ellipse cx="80" cy="87" rx="5" ry="3.5" fill="#3a2a20"/>
+ <g fill="none" stroke="#3a2a20" stroke-width="3.5" stroke-linecap="round"><path d="M60 76q6-7 12 0M88 76q6-7 12 0"/><path d="M73 94q7 7 14 0" stroke-width="2.5"/></g>
+ <circle cx="57" cy="88" r="5" fill="#f29b9b" opacity=".7"/><circle cx="103" cy="88" r="5" fill="#f29b9b" opacity=".7"/>
+ <rect x="58" y="38" width="44" height="14" rx="3" fill="#173761"/><path d="M80 22 128 38 80 54 32 38Z" fill="#173761"/>
+ <path d="M80 38 116 46V64" fill="none" stroke="#e3bd78" stroke-width="2.5"/><circle cx="116" cy="66" r="4" fill="#e3bd78"/>
+ <g fill="#e3bd78"><path d="M18 62l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><path d="M142 58l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></g></svg>`
+function celebrate(n,home){
+ const confetti=Array.from({length:18},(_,k)=>`<i style="--x:${4+k*5.3}%;--c:${['#e3bd78','#265999','#f29b9b','#8cc9a7'][k%4]};--d:${(k%6)*.13}s"></i>`).join('')
+ popup(`<div class="cheer"><div class="confetti">${confetti}</div>${buddy}<small>MISSION COMPLETE</small><h2>축하합니다! 🎉</h2>
+ <p>${home?'오늘의 계획':'계획한 과제'} ${n}개를 모두 끝냈어요.<br>수아, 정말 멋져요! 오늘도 한 걸음 성장했어요.</p><button class="btn" onclick="dialog.close()">고마워요!</button></div>`)
+}
+function toggleTask(i){
+ const checking=!state.tasks[i].done
+ if(!save({...state,tasks:state.tasks.map((t,j)=>j===i?{...t,done:!t.done}:t)})||!checking)return
+ const home=location.hash.slice(1)!=='plan',shown=state.tasks.filter(t=>!home||t.date===day())
+ if(shown.length&&shown.every(t=>t.done))celebrate(shown.length,home)
+}
 function removeTask(i){if(confirm('이 계획을 삭제할까요?'))save({...state,tasks:state.tasks.filter((_,j)=>i!==j)})}
 function render(){
  const page=location.hash.slice(1)||'home'
