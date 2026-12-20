@@ -1,0 +1,43 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=Jua&display=swap');
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(#eee6cb 1px,transparent 1.5px) 0 0/20px 20px,#fff9e9;color:#614932;font:16px Jua,"Malgun Gothic",sans-serif}
+button,select,input,textarea{font:inherit;color:inherit;border:none;border-radius:24px;padding:10px 18px;background:#fffdf5}
+button,select{cursor:pointer;font-weight:bold;transition:.2s}
+button:hover{transform:translateY(-3px);filter:brightness(1.03)}
+header{height:390px;position:relative;background:linear-gradient(#abe5e3,#eaffed);overflow:hidden}
+#forest,#forest svg{position:absolute;width:100%;height:100%;bottom:0}
+nav,main{width:min(1080px,92%);margin:auto;position:relative}
+nav,section,.tabs,.row{display:flex;align-items:center;gap:12px}
+nav{padding-top:24px}
+strong{margin-right:auto;font-size:24px;color:#376949}
+.green,.tabs .active{background:#47855b;color:white;box-shadow:0 4px #326845}
+#options{font:24px Arial;width:44px;height:44px;padding:0}
+.intro{text-align:center;position:relative;margin-top:42px;color:#39674c}
+small{background:#ffdf90;color:#855727;padding:6px 18px;border-radius:20px;font-size:16px;display:inline-block;transform:rotate(-3deg)}
+h1{font-size:clamp(38px,5vw,70px);letter-spacing:-.05em;margin:7px 0 0;paint-order:stroke fill;-webkit-text-stroke:10px #fffef0;text-shadow:0 7px #a2c699}
+.intro p{font-size:19px;margin:12px 0;font-weight:bold}
+.tabs{background:#fffdf4;border:3px solid #eedfba;border-radius:48px;margin:-35px auto 38px;padding:8px 10px 11px;width:fit-content;box-shadow:0 5px #78532512}
+.tabs button{font-size:18px;padding:12px 32px}
+section{justify-content:space-between;margin:0 0 18px}
+select{border:2px solid #eddfc1}
+h2{font-size:26px;margin:0}
+#cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding-bottom:70px}
+.card{padding:12px 12px 21px;border-radius:26px;box-shadow:0 5px #e8d9b8;border:2px solid #f2e6cb;text-align:left;position:relative;overflow:hidden;background:#fffef8}
+.pic{position:relative;display:block}
+.pic svg,.pic img{display:block;width:100%;aspect-ratio:1.55;object-fit:cover;border-radius:17px}
+.tag{position:absolute;left:10px;top:10px;background:#fffdf2e8;font-size:13px;padding:5px 10px;border-radius:18px}
+time,b,.excerpt{display:block;margin:12px 7px 0}
+time{font-size:14px;color:#85785f}
+b{font-size:22px}
+.excerpt{font-size:15px;color:#88725f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:400}
+dialog{width:min(460px,94%);border:0;border-radius:28px;padding:28px;background:#fff9ea;color:inherit;overflow-wrap:anywhere}
+dialog::backdrop{background:#29412d80}
+.close{float:right;padding:3px 11px;font-size:24px}
+dialog h2{margin-bottom:22px}
+label{display:block;margin:14px 0;flex:1;min-width:0}
+input,textarea{width:100%;margin-top:6px;border:2px solid #e9dcbd;border-radius:14px;background:white}
+textarea{height:100px}
+dialog p{white-space:pre-wrap;line-height:1.6}
+.empty{grid-column:1/-1;text-align:center;padding:36px}
+@media(max-width:800px){#cards{grid-template-columns:repeat(2,1fr)}.tabs button{padding:11px 14px}#forest svg{height:75%}.intro{margin-top:35px}}
+@media(max-width:560px){#cards{grid-template-columns:1fr}.tabs{gap:0;margin-bottom:28px;padding:6px 4px 9px}.tabs button{font-size:14px;padding:10px 7px}strong{font-size:18px}nav{gap:6px;padding-top:15px}nav button{padding:10px}.intro p{font-size:15px}h2{font-size:21px}#forest svg{height:54%;width:137%;left:-18%}header{height:355px}main{width:91%}}

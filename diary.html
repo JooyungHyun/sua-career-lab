@@ -1,0 +1,16 @@
+﻿<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>수아의 숲 · 성장일기</title>
+<link rel="stylesheet" href="style.css">
+<body>
+<header><div id="forest"></div>
+<nav><strong>🌱 수아의 숲</strong><button id="options" aria-label="설정 및 백업">⚙︎</button><button class="green" id="add">＋ 기록하기</button></nav>
+<div class="intro"><small id="age">우리 집 첫째 공주</small><h1>수아의 성장일기</h1><p>하루하루 자라나는 수아의 작은 이야기</p></div>
+</header>
+<main>
+<div class="tabs"><button>📖 성장일기</button><button>📷 사진첩</button><button>📏 키와 몸무게</button></div>
+<section><h2></h2><select id="month" aria-label="기록 월"></select></section>
+<div id="cards"></div>
+</main>
+<dialog id="box"><button class="close" aria-label="닫기">×</button><div id="inside"></div></dialog>
+<script src="art.js"></script><script src="app.js"></script>
+</body></html>
